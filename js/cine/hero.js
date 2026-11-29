@@ -1,8 +1,8 @@
 // Scene 1 — the opening.
 //
 // One WebGL2 canvas composites, back to front:
-//   fog + red haze  ->  glowing distressed wordmark  ->  the person (a cutout still)  ->  embers
-// The person is lit from behind: a red rim light is derived from the cutout's own alpha edge,
+//   fog + teal haze  ->  glowing distressed wordmark  ->  the person (a cutout still)  ->  embers
+// The person is lit from behind: a teal rim light is derived from the cutout's own alpha edge,
 // the wordmark receives a soft contact shadow from his silhouette, and the whole thing
 // emerges from black on a timeline (see `at()` below).
 
@@ -45,7 +45,7 @@ ${GLSL_NOISE}
 void main(){
   vec2 uv = vPx / uRes;
   float asp = uRes.x / uRes.y;
-  vec3 col = vec3(0.014, 0.005, 0.007);
+  vec3 col = vec3(0.006, 0.013, 0.010);
 
   vec2 q = vec2(uv.x * asp, uv.y);
   float f1 = fbm(q * 1.5 + vec2(uTime * 0.010, -uTime * 0.018));
@@ -55,8 +55,8 @@ void main(){
   vec2 d = (uv - c) * vec2(asp, 1.0);
   vec2 e = d * vec2(0.50, 1.25);
   float haze = exp(-dot(e, e) * 2.6);
-  col += vec3(0.085, 0.008, 0.012) * haze * (0.35 + 1.0 * f1) * uGlow;
-  col += vec3(0.060, 0.006, 0.010) * f2 * smoothstep(0.30, 1.0, uv.y) * uGlow * 0.7;
+  col += vec3(0.018, 0.075, 0.064) * haze * (0.35 + 1.0 * f1) * uGlow;
+  col += vec3(0.013, 0.053, 0.045) * f2 * smoothstep(0.30, 1.0, uv.y) * uGlow * 0.7;
   col *= mix(1.0, 0.30, smoothstep(0.34, 0.0, uv.y));
   col *= uLight;
   o = vec4(col, 1.0);
@@ -81,8 +81,8 @@ void main(){
   vec2 p = vec2(ip.x * asp, ip.y);
 
   // paint: red, darker toward the bottom, blotchy
-  vec3 hi = vec3(0.96, 0.10, 0.11);
-  vec3 lo = vec3(0.50, 0.050, 0.070);
+  vec3 hi = vec3(0.176, 0.841, 0.745);
+  vec3 lo = vec3(0.108, 0.442, 0.382);
   vec3 paint = mix(hi, lo, smoothstep(0.05, 1.10, ip.y));
   float blot = fbm(p * 5.5 + 3.1);
   paint *= 0.88 + 0.26 * blot;
@@ -109,7 +109,7 @@ void main(){
 
   // ember bloom behind the letters
   float pulse = 0.72 + 0.28 * sin(uTime * 1.2 + ip.x * 5.0);
-  vec3 glow = vec3(1.0, 0.20, 0.09) * g * uGlowAmt * pulse;
+  vec3 glow = vec3(0.170, 0.876, 0.867) * g * uGlowAmt * pulse;
 
   vec3 rgb = paint * m + glow * (1.0 - m);
   o = vec4(rgb * uOpacity, m * uOpacity);
@@ -131,7 +131,7 @@ void main(){
   // grade: slightly desaturated, warm shadows
   float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
   rgb = mix(vec3(lum), rgb, 0.90);
-  rgb *= vec3(1.06, 0.96, 0.94);
+  rgb *= vec3(1.03, 1.0, 0.97);
   rgb = pow(rgb, vec3(1.07));
 
   // rim light from the alpha edge
@@ -147,10 +147,10 @@ void main(){
   float rimL = max(dot(nOut, normalize(vec2(-1.0, -0.25))), 0.0);
   float band = smoothstep(uBandY.x - 70.0, uBandY.x + 70.0, vPx.y) * (1.0 - smoothstep(uBandY.y - 20.0, uBandY.y + 180.0, vPx.y));
   float gate = mix(0.38, 1.0, band);
-  vec3 rim = vec3(1.0, 0.17, 0.10) * (rimR + 0.8 * rimL) * edge * uRim * gate * 1.35;
+  vec3 rim = vec3(0.179, 0.877, 0.838) * (rimR + 0.8 * rimL) * edge * uRim * gate * 1.35;
 
   // red bounce light creeping up from the floor
-  rgb += vec3(0.20, 0.025, 0.03) * smoothstep(0.40, 1.0, vUv.y) * 0.45;
+  rgb += vec3(0.048, 0.177, 0.156) * smoothstep(0.40, 1.0, vUv.y) * 0.45;
 
   // emerge from black: sweep up from the bottom, then expose
   float h = 1.0 - vUv.y;
@@ -181,7 +181,7 @@ void main(){
   vec2 d = gl_PointCoord - 0.5;
   float r = dot(d, d) * 4.0;
   float k = exp(-r * 4.0);
-  o = vec4(vec3(1.0, 0.34, 0.13) * k * vA, 0.0);
+  o = vec4(vec3(0.204, 0.808, 0.881) * k * vA, 0.0);
 }`;
 
 /* ------------------------------------------------------------------ */
