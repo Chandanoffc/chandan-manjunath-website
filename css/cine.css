@@ -421,11 +421,12 @@ html.cue-scroll .cue { opacity: 1; }
 }
 .work__lead, .contact__lead { color: var(--dim); max-width: 52ch; }
 /* X embeds: the iframe brings its own card, we just lay them out */
-.xgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); margin-top: clamp(2rem, 5vh, 3.4rem); align-items: start; max-width: 1100px; }
+.xgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(0.9rem, 1.6vw, 1.5rem); margin-top: clamp(2rem, 5vh, 3.4rem); align-items: start; }
 .xcard { display: flex; justify-content: center; min-height: 260px; }
 .xcard .twitter-tweet { margin: 0 !important; width: 100%; }
 .work__more { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: clamp(2rem, 5vh, 3.4rem); }
-@media (max-width: 800px) { .xgrid { grid-template-columns: 1fr; } }
+@media (max-width: 1180px) { .xgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .xgrid { grid-template-columns: 1fr; } }
 
 /* ------------------------------------------------------------------ */
 /* Chapter 04 — contact (interim)                                       */

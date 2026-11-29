@@ -227,6 +227,9 @@ function buildMask(text, wantInkW, dpr) {
 /* Layout — landscape: one line. portrait: two stacked lines.         */
 /* ------------------------------------------------------------------ */
 
+// Where his head sits across the cutout (0 = left edge, 1 = right edge); layout anchors on it.
+const FIG_HEAD_X = 0.578;
+
 function computeLayout(W, H, figAspect) {
   const portrait = W / H < 0.95;
   let lines, fig;
@@ -240,9 +243,9 @@ function computeLayout(W, H, figAspect) {
     const cy = 0.585 * H;
     lines = [{ text: 'CHANDAN', ink: [(W - w) / 2, cy - h / 2, w, h] }];
     // tall enough to bleed off the bottom, but never wide enough to bury the name
-    const fh = Math.min(1.02 * H, (0.46 * W) / figAspect);
+    const fh = Math.min(1.02 * H, (0.50 * W) / figAspect);
     const fw = fh * figAspect;
-    fig = [0.545 * W - fw / 2, Math.max(0.105 * H, 1.04 * H - fh), fw, fh];
+    fig = [0.51 * W - FIG_HEAD_X * fw, Math.max(0.105 * H, 1.04 * H - fh), fw, fh];
   } else {
     const a1 = measureWord('CHAN').aspect;
     const a2 = measureWord('DAN').aspect;
@@ -258,9 +261,9 @@ function computeLayout(W, H, figAspect) {
       { text: 'CHAN', ink: [(W - w1) / 2, y1, w1, h] },
       { text: 'DAN', ink: [(W - w2) / 2, y1 + h + gap, w2, h] },
     ];
-    const fh = 0.60 * H;
-    const fw = fh * figAspect;
-    fig = [0.5 * W - fw / 2, 0.44 * H, fw, fh];
+    const fw = Math.min(0.98 * W, 0.60 * H * figAspect);
+    const fh = fw / figAspect;
+    fig = [0.5 * W - FIG_HEAD_X * fw, Math.max(0.46 * H, 0.97 * H - fh), fw, fh];
   }
 
   const top = Math.min(...lines.map((l) => l.ink[1]));
