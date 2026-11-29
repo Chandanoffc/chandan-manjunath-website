@@ -244,10 +244,10 @@
     <div class="work__head">
       <p class="eyebrow">Chapter 03 — Work</p>
       <h2 id="workTitle">Latest videos</h2>
-      <p class="work__lead">A hand-picked few — market takes, crypto news breakdowns and IRL moments, straight from X.</p>
+      <p class="work__lead">A hand-picked set — market takes, crypto news breakdowns, event coverage and founder conversations, straight from X.</p>
     </div>
 
-    <div class="xgrid">
+    <div class="xgrid" id="xgrid">
       <div class="xcard">
         <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">Best part of IRL events? <br><br>Content with frens.<br><br>Bonus: an awesome gacha pull, sorry not sorry <a href="https://x.com/thebyefun?ref_src=twsrc%5Etfw">@thebyefun</a> 💜 <a href="https://t.co/HOL4QKGpc3">pic.twitter.com/HOL4QKGpc3</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2123437057557356760?ref_src=twsrc%5Etfw">November 19, 2026</a></blockquote>
       </div>
@@ -258,9 +258,38 @@
         <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">$1.25M gone, but somehow, nobody&#39;s responsible👇<br><br>Who do you blame? 👀 <a href="https://t.co/9p64jsuiJK">pic.twitter.com/9p64jsuiJK</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2125577581445652787?ref_src=twsrc%5Etfw">November 25, 2026</a></blockquote>
       </div>
       <div class="xcard">
-        <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">Part 2 of the crypto hack saga: zero accountability, &amp; maximum cope. <a href="https://t.co/PljxnEk0rW">https://t.co/PljxnEk0rW</a> <a href="https://t.co/LQaI2zCasU">pic.twitter.com/LQaI2zCasU</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2126302825168920598?ref_src=twsrc%5Etfw">November 27, 2026</a></blockquote>
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">What does a 100M-user crypto giant really think about Indian Web3?<br><br>Caught up with <a href="https://x.com/BitgetWallet?ref_src=twsrc%5Etfw">@BitgetWallet</a> COO <a href="https://x.com/alvin_kan?ref_src=twsrc%5Etfw">@alvin_kan</a> on:<br>→ India’s usage of the wallet<br>→ Why the Indian community hits different <br>→ What’s next for 100M+ users <a href="https://t.co/8QfWp0wogU">pic.twitter.com/8QfWp0wogU</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2122194199441248299?ref_src=twsrc%5Etfw">November 16, 2026</a></blockquote>
+      </div>
+      <div class="xcard">
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">Builders at Monad Blitz Mumbai were shipping on another level.<br><br>Awesome event &amp; insane value put together by the <a href="https://x.com/monad?ref_src=twsrc%5Etfw">@monad</a> India team.<br><br>Want to know where&#39;s Blitz heading next?<br><br>Hear from <a href="https://x.com/geeky_kartikey?ref_src=twsrc%5Etfw">@geeky_kartikey</a> himself👇 <a href="https://t.co/CaRlF6z9JV">pic.twitter.com/CaRlF6z9JV</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2120875202712318121?ref_src=twsrc%5Etfw">November 12, 2026</a></blockquote>
+      </div>
+      <div class="xcard">
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">Tangem House Mumbai was something else🔥<br><br>Bowling, banger networking, and a few lucky ones walking out with wallets.<br><br>First time hosting in India and <a href="https://x.com/Tangem?ref_src=twsrc%5Etfw">@Tangem</a> nailed it.<br><br>Everyone had just one thing to say👇 <a href="https://t.co/1js09YnYno">pic.twitter.com/1js09YnYno</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2120188329643987298?ref_src=twsrc%5Etfw">November 10, 2026</a></blockquote>
+      </div>
+      <div class="xcard">
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="dark"><p lang="en" dir="ltr">Unfollow_002 Mumbai was hands down one of the best side events at Devcon🔥<br><br>Powered by <a href="https://x.com/ZcashIND?ref_src=twsrc%5Etfw">@ZcashIND</a> and <a href="https://x.com/bitrefill?ref_src=twsrc%5Etfw">@bitrefill</a> <br><br>Hosted by <a href="https://x.com/joinwebzero?ref_src=twsrc%5Etfw">@joinwebzero</a> , who absolutely cooked.<br><br>Banger from the first minute to the last👏 <a href="https://t.co/GHkUUOq9ne">pic.twitter.com/GHkUUOq9ne</a></p>&mdash; Chandan (@AmTheChandan) <a href="https://x.com/AmTheChandan/status/2120079264121020903?ref_src=twsrc%5Etfw">November 10, 2026</a></blockquote>
       </div>
     </div>
+    <script>
+      // Masonry columns: deal the cards across N columns (row order preserved) so a short
+      // video never leaves a gap above the next row. Runs before X's widget script loads.
+      (function () {
+        var g = document.getElementById('xgrid'); if (!g) return;
+        var cards = [].slice.call(g.querySelectorAll('.xcard'));
+        var mq = [matchMedia('(max-width: 640px)'), matchMedia('(max-width: 1180px)')];
+        var cur = 0;
+        function count() { return mq[0].matches ? 1 : mq[1].matches ? 2 : 4; }
+        function build() {
+          var n = count(); if (n === cur) return; cur = n;
+          g.textContent = '';
+          var cols = [];
+          for (var i = 0; i < n; i++) { var c = document.createElement('div'); c.className = 'xcol'; g.appendChild(c); cols.push(c); }
+          cards.forEach(function (card, i) { cols[i % n].appendChild(card); });
+        }
+        build();
+        mq.forEach(function (m) { m.addEventListener('change', build); });
+      })();
+    </script>
 
     <div class="work__more">
       <a class="btn btn--ghost" href="https://x.com/AmTheChandan/media" target="_blank" rel="noopener">All videos on X →</a>
